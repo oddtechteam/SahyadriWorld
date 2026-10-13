@@ -1,82 +1,76 @@
 import Count from "../../../common/Count";
+import "./ChooseHomeOne.css";
+
+const stats = [
+  {
+    icon: "flaticon-satisfaction",
+    number: 100,
+    suffix: "%",
+    label: "Holistic Growth",
+    text: "Parents trust us for quality learning and holistic growth.",
+    accent: "#7bc5e5",
+    ink: "#031F42",
+  },
+  {
+    icon: "flaticon-graduation",
+    number: 1200,
+    suffix: "+",
+    label: "Students Enrolled",
+    text: "Sahyadri shapes bright minds through innovation.",
+    accent: "#123467",
+    ink: "#ffffff",
+  },
+  {
+    icon: "flaticon-teacher",
+    number: 80,
+    suffix: "+",
+    label: "Instructors",
+    text: "Expert teachers inspire values and excellence daily.",
+    accent: "#FFD25D",
+    ink: "#031F42",
+  },
+];
 
 const ChooseHomeOne = () => {
   return (
-    <>
-      <section className="choose-us-section fix section-padding">
-        <div className="container">
-          <div className="main-choose-us-wrapper">
-            <div className="line-shape">
-              <img src="assets/img/line-shape.png" alt="" />
-            </div>
-
-            {/* Top Section */}
-            <div className="choose-us-top">
-              <div className="section-title mb-0">
-                <h3 className="wow fadeInUp">Why Choose Us</h3>
-                <h2 className="wow fadeInUp" data-wow-delay=".3s">
-                  Empower Young Minds <br /> with Our Inspiring <br /> and
-                  Nurturing Environment
-                  {/* Inspire and nurture young minds <br /> to grow with confidence,<br /> creativity, and purpose */}
-                </h2>
-              </div>
-              <div className="icon-items wow fadeInUp" data-wow-delay=".3s">
-                <div className="icon">
-                  <i className="flaticon-satisfaction"></i>
-                </div>
-                <div className="content">
-                    <p>Holistic Growth</p>
-                  <h2>
-                    <span className="odometer" data-count="99">
-                      <Count number={100} text="%" />
-                    </span>
-                  </h2>
-                  <p>
-                    Parents trust us for quality learning and holistic growth.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Section */}
-            <div className="choose-us-bottom">
-              <div className="icon-items wow fadeInUp" data-wow-delay=".3s">
-                <div className="icon ">
-                  <i className="flaticon-graduation"></i>
-                </div>
-                <div className="content">
-                  <p>Student Enrolled</p>
-                  <h2>
-                    <span className="odometer" data-count="1200">
-                        <Count number={1200} text="+" />
-                    </span>
-                  </h2>
-                  <p>Sahyadri shapes bright minds through innovation.</p>
-                </div>
-              </div>
-
-              <div
-                className="icon-items style-2 wow fadeInUp"
-                data-wow-delay=".5s"
-              >
-                <div className="icon">
-                  <i className="flaticon-teacher"></i>
-                </div>
-                <div className="content">
-                  <p>Instructors</p>
-                  <h2>
-                    <span className="odometer" data-count="80">
-                      <Count number={80} text="+" />
-                    </span>
-                  </h2>
-                  <p>Expert teachers inspire values and excellence daily.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="wcu-section">
+      <div className="container">
+        <div className="wcu-head">
+          <span className="wcu-eyebrow wow fadeInUp">Why Choose Us</span>
+          <h2 className="wcu-title wow fadeInUp" data-wow-delay=".2s">
+            Empower Young Minds with Our{" "}
+            <span>Inspiring and Nurturing</span> Environment
+          </h2>
         </div>
-      </section>
-    </>
+
+        <div className="wcu-grid">
+          {stats.map((item, index) => (
+            <div
+              key={item.label}
+              className="wcu-card wow fadeInUp"
+              data-wow-delay={`${0.2 + index * 0.15}s`}
+              style={
+                {
+                  "--wcu-accent": item.accent,
+                  "--wcu-ink": item.ink,
+                } as React.CSSProperties
+              }
+            >
+              <div className="wcu-icon">
+                <i className={item.icon}></i>
+              </div>
+              <div className="wcu-content">
+                <div className="wcu-number">
+                  <Count number={item.number} text={item.suffix} />
+                </div>
+                <h4 className="wcu-label">{item.label}</h4>
+                <p className="wcu-text">{item.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 

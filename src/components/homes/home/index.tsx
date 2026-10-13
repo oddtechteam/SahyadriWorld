@@ -30,12 +30,12 @@ const HomeOne = () => {
       <HeroHomeTwo />
       <AboutHomeThree />
       <FunfactHomeFour />
+      <HomeVideos />
+      <RecentActivities />
       <ChooseHomeOne />
       <TopCategoryHomeTwo />
       <HomeComp6 />
       <BoardingAbout />
-      <RecentActivities />
-      <HomeVideos />
       <TestimonialHomeFive />
       <FaqHomeThree />
 

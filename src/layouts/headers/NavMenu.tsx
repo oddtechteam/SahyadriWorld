@@ -8,7 +8,8 @@ const NavMenu = () => {
   return (
     <>
       <ul>
-        {menu_data.map((item, i) => (
+        {/* Contact lives in the header button on desktop */}
+        {menu_data.filter((item) => item.link !== "/contact").map((item, i) => (
           <li className="has-dropdown menu-thumb" key={i}>
           <Link to={item.link}>
               <span className="head-icon"><i className={item.icon}></i></span>

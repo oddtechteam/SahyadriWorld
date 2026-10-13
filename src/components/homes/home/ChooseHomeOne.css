@@ -1,0 +1,188 @@
+/* Why Choose Us — self-contained styles (wcu-*) so template CSS can't interfere */
+.wcu-section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+}
+
+.wcu-head {
+  max-width: 760px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.wcu-eyebrow {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 16px;
+  border-radius: 30px;
+  background: rgba(18, 52, 103, 0.08);
+  color: var(--theme-blue, #123467);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.wcu-title {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.25;
+  color: var(--header, #031f42);
+}
+
+.wcu-title span {
+  color: var(--theme-blue-2, #004f7d);
+}
+
+.wcu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.wcu-card {
+  position: relative;
+  padding: 36px 28px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(12, 46, 82, 0.08);
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wcu-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--wcu-accent);
+}
+
+.wcu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px rgba(12, 46, 82, 0.14);
+}
+
+.wcu-icon {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--wcu-accent);
+  color: var(--wcu-ink, #fff);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.wcu-icon i {
+  line-height: 1;
+}
+
+.wcu-number {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--header, #031f42);
+}
+
+/* Count renders a d-flex wrapper; center it */
+.wcu-number > div {
+  justify-content: center;
+}
+
+.wcu-label {
+  margin: 6px 0 10px;
+  font-size: 20px;
+  color: var(--header, #031f42);
+}
+
+.wcu-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text, #5b6d84);
+}
+
+@media (max-width: 991px) {
+  .wcu-section {
+    padding: 70px 0;
+  }
+  .wcu-title {
+    font-size: 34px;
+  }
+  .wcu-grid {
+    gap: 18px;
+  }
+  .wcu-card {
+    padding: 28px 18px;
+  }
+  .wcu-number {
+    font-size: 38px;
+  }
+}
+
+/* Phones: compact horizontal cards, icon on the left */
+@media (max-width: 767px) {
+  .wcu-section {
+    padding: 50px 0;
+  }
+  .wcu-head {
+    margin-bottom: 28px;
+  }
+  .wcu-eyebrow {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .wcu-title {
+    font-size: 26px;
+  }
+  .wcu-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .wcu-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 16px 18px 20px;
+    border-radius: 16px;
+    text-align: left;
+  }
+  .wcu-card::before {
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 5px;
+    height: auto;
+  }
+  .wcu-card:hover {
+    transform: none;
+  }
+  .wcu-icon {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    margin: 0;
+    font-size: 28px;
+  }
+  .wcu-number {
+    font-size: 28px;
+  }
+  .wcu-number > div {
+    justify-content: flex-start;
+  }
+  .wcu-label {
+    margin: 2px 0 4px;
+    font-size: 16px;
+  }
+  .wcu-text {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}

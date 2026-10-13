@@ -28,6 +28,7 @@ import About from "./components/about";
 // import News from "./components/news";
 // import NewsDetails from "./components/news-details";
 import Gallery from "./components/gallery";
+import RecentActivitiesPage from "./components/recent-activities";
 // import Pricing from "./components/pricing";
 import Faq from "./components/faq";
 import SignIn from "./components/sign-in";
@@ -69,6 +70,7 @@ const router = createBrowserRouter([
   // { path: "/news", element: <News /> }, 
   // { path: "/news-details", element: <NewsDetails /> }, 
   { path: "/gallery", element: <Gallery /> }, 
+  { path: "/recent-activities", element: <RecentActivitiesPage /> }, 
   // { path: "/pricing", element: <Pricing /> }, 
   { path: "/faq", element: <Faq /> }, 
   { path: "/sign-in", element: <SignIn /> }, 

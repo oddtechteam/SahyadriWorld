@@ -125,3 +125,12 @@
   background: #fff;
   color: #0c2e52;
 }
+
+/* Smaller hero buttons on mobile */
+@media (max-width: 576px) {
+  .admission-btn,
+  .hero-visit-btn {
+    padding: 10px 22px !important;
+    font-size: 0.95rem;
+  }
+}

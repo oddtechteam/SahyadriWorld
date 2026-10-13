@@ -24,7 +24,7 @@ const OurSchools = () => {
         <div className="overlay position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center text-center px-3">
           <span className="hero-badge fadeInDown">
             <span className="hero-badge-dot"></span>
-            Admissions Open 2026–27
+            Admissions Open
           </span>
 
           <h1 className="display-4 fw-bold text-white mb-3 fadeInDown">

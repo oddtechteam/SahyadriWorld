@@ -202,6 +202,12 @@ const menu_data: DataType[] = [
     icon: "fas fa-images",
   },
   {
+    id: 9,
+    title: "Recent Activities",
+    link: "/recent-activities",
+    icon: "fas fa-calendar-alt",
+  },
+  {
     id: 6,
     title: "Contact",
     link: "/contact",

@@ -161,6 +161,47 @@ export default function StackingCards() {
             height: 280px;
           }
         }
+
+        /* Phones: keep each card shorter than the screen so it
+           doesn't spill over the section above */
+        @media (max-width: 767px) {
+          .main {
+            margin: 0;
+          }
+          /* Pin cards near the top instead of centering them in a
+             full-screen box, which left a big empty gap */
+          .cardContainer {
+            align-items: flex-start;
+            padding-top: 96px;
+          }
+          .card {
+            width: calc(100% - 32px);
+            padding: 20px 16px;
+            border-radius: 20px;
+            max-height: calc(100vh - 120px);
+          }
+          .card h2 {
+            font-size: 22px;
+            line-height: 1.3;
+          }
+          .body {
+            margin-top: 12px;
+            gap: 14px;
+          }
+          .description p {
+            font-size: 15px;
+            line-height: 1.55;
+            margin: 0;
+          }
+          .description p::first-letter {
+            font-size: 15px;
+          }
+          .imageContainer {
+            height: 200px;
+            flex-shrink: 0;
+            border-radius: 14px;
+          }
+        }
       `}</style>
 
       {infraItems.map((item, i) => (
