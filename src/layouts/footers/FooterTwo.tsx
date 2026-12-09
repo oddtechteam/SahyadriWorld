@@ -20,13 +20,13 @@ const FooterTwo = () => {
     <>
       <footer className="footer-section fix footer-bg">
         <div className="big-circle">
-          <img src="assets/img/footer/big-circle.png" alt="img" />
+          <img loading="lazy" decoding="async" src="assets/img/footer/big-circle.png" alt="" />
         </div>
         <div className="circle-shape-2">
-          <img src="assets/img/footer/circle-2.png" alt="img" />
+          <img loading="lazy" decoding="async" src="assets/img/footer/circle-2.png" alt="" />
         </div>
         <div className="Vector-shape-2">
-          <img src="assets/img/footer/Vector-2.png" alt="img" />
+          <img loading="lazy" decoding="async" src="assets/img/footer/Vector-2.png" alt="" />
         </div>
 
         <div className="container">
@@ -109,9 +109,9 @@ const FooterTwo = () => {
                       // moves image slightly down for visual balance
                     }}
                   >
-                    <img
-                      src="assets/img/footer/teacher.jpg"
-                      alt="teacher"
+                    <img loading="lazy" decoding="async"
+                      src="assets/img/footer/teacher.webp"
+                      alt="Smiling teacher"
                       className="wow fadeInUp"
                       data-wow-delay="0.7s"
                       style={{
@@ -179,7 +179,7 @@ const FooterTwo = () => {
                       We welcome you to the Sahyadri family!
                     </p>
                     <Link
-                      to="/Register"
+                      to="/Enquire-Now"
                       className="theme-btn wow fadeInUp"
                       data-wow-delay=".5s"
                     >
@@ -195,9 +195,9 @@ const FooterTwo = () => {
                       textAlign: "center",
                     }}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src="assets/img/footer/DSC08859 (1) (1)_11zon.webp"
-                      alt="student"
+                      alt="Students reading together in class"
                       className="wow img-custom-anim-left  "
                       data-wow-duration="1.5s"
                       data-wow-delay="0.3s"
@@ -227,16 +227,16 @@ const FooterTwo = () => {
                 <div className="single-footer-widget">
                   <div className="widget-head">
                     <Link to="/">
-                      <img
-                        style={{ width: "70%" }}
-                        src="assets/img/logo/SHS.png"
-                        alt="Sahyadri World School Logo"
+                      <img loading="lazy" decoding="async"
+                        style={{ width: "70%", borderRadius: "15px" }}
+                        src="assets/img/logo/SHS.webp"
+                        alt="The Sahyadri School Logo"
                       />
                     </Link>
                   </div>
                   <div className="footer-content">
                     <p>
-                      Sahyadri World School is committed to nurturing bright,
+                      The Sahyadri School is committed to nurturing bright,
                       responsible, and confident learners through quality
                       education, innovation, and strong values.
                     </p>
@@ -337,10 +337,10 @@ const FooterTwo = () => {
                   <div className="footer-content">
                     <ul className="contact-info">
                       <li>
-                        {/* Sahyadri World School <br />
+                        {/* The Sahyadri School <br />
                         Near Shivaji Nagar, Nashik Road <br />
                         Maharashtra, India – 422101 */}
-                        Sahyadri World School, Shine City, Chikhali, Vitthal
+                        The Sahyadri School, Shine City, Chikhali, Vitthal
                         Nagar, Pimpri-Chinchwad, Maharashtra 411062
                       </li>
                       <li>
@@ -363,10 +363,10 @@ const FooterTwo = () => {
 
           {/* Bottom Footer */}
           <div className="footer-bottom style-2">
-            <p style={{ color: "#0b2b5c" }}>
+            <p style={{ color: "#0b2b5c" }} suppressHydrationWarning>
               © {new Date().getFullYear()}{" "}
               <Link style={{ color: "#0b2b5c" }} to="/">
-                Sahyadri World School
+                The Sahyadri School
               </Link>{" "}
               All rights reserved.
             </p>
@@ -375,7 +375,7 @@ const FooterTwo = () => {
       </footer>
 
       {/* SWEET ALERT CUSTOM BUTTON STYLE */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
   .swal-career-btn {
     background-color: #0077cc !important;
     color: #fff !important;
@@ -386,7 +386,7 @@ const FooterTwo = () => {
     outline: none !important;
     cursor: pointer !important;
   }
-`}</style>
+` }} />
 
       {/* ---------------- Instructor Modal ---------------- */}
       {showModal && (
@@ -401,7 +401,7 @@ const FooterTwo = () => {
 
             <p style={{ color: "#004080", marginBottom: "20px" }}>
               Fill out this form to apply for a teaching position at{" "}
-              <strong>Sahyadri World School</strong>.
+              <strong>The Sahyadri School</strong>.
             </p>
 
             <form
@@ -583,7 +583,7 @@ const FooterTwo = () => {
       )}
 
       {/* ---------------- Modal CSS ---------------- */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
   .custom-modal-overlay {
     position: fixed;
     top: 0;
@@ -653,7 +653,7 @@ const FooterTwo = () => {
     from { transform: translateY(20px); opacity: 0; }
     to { transform: translateY(0); opacity: 1; }
   }
-`}</style>
+` }} />
     </>
   );
 };

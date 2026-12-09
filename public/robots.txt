@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sign-in
+
+Sitemap: https://www.thesahyadrischool.com/sitemap.xml

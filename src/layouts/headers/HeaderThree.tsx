@@ -21,10 +21,10 @@ const HeaderThree = () => {
                     <div className="mega-menu-wrapper">
                         <div className="header-main">
                             <Link to="/" className="header-logo">
-                                <img src="assets/img/logo/white-logo-3.svg" alt="logo-img" />
+                                <img src="assets/img/logo/SHS.webp" alt="logo-img" />
                             </Link>
                             <Link to="/" className="header-logo-2">
-                                <img src="assets/img/logo/black-logo-3.svg" alt="logo-img" />
+                                <img src="assets/img/logo/SHS.webp" alt="logo-img" />
                             </Link>
                             <div className="header-left">
                                 <div className="mean__menu-wrapper">

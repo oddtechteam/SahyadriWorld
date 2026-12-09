@@ -9,13 +9,13 @@ const TopCategoryHomeOne = () => {
             {/* LEFT SIDE CONTENT */}
             <div className="col-lg-5">
               <div className="section-title">
-                <h6 className="wow fadeInUp">Why Choose Sahyadri World School</h6>
+                <h6 className="wow fadeInUp">Why Choose The Sahyadri School</h6>
                 <h2 className="wow fadeInUp" data-wow-delay=".3s">
                   Building Future-Ready Learners
                 </h2>
               </div>
               <p className="mt-3 mt-md-0 wow fadeInUp" data-wow-delay=".5s">
-                At Sahyadri World School, we nurture intellectual growth, 
+                At The Sahyadri School, we nurture intellectual growth, 
                 creativity, wellness, and values through an integrated approach 
                 that balances academics, skills, and holistic development.
               </p>

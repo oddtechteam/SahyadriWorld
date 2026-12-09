@@ -69,7 +69,7 @@ const AdmissionProcessSection = () => {
                 boxShadow: "0 10px 30px rgba(0,0,0,0.1)",
               }}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src="/assets/img/sah/school_11zon.webp"
                 alt="Admission Process"
                 style={{
@@ -97,7 +97,7 @@ const AdmissionProcessSection = () => {
               <p style={{ color: "#555", maxWidth: "600px" }}>
                 We understand the importance of a smooth and transparent
                 admission process. Here’s a simple step-by-step guide to help
-                you enroll your child at Sahyadri World School.
+                you enroll your child at The Sahyadri School.
               </p>
 
               <button
@@ -197,7 +197,7 @@ const AdmissionProcessSection = () => {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .hover-scale:hover {
           transform: scale(1.05);
         }
@@ -205,7 +205,7 @@ const AdmissionProcessSection = () => {
           transform: translateY(-10px);
           box-shadow: 0 15px 30px rgba(0,119,204,0.25);
         }
-      `}</style>
+      ` }} />
     </section>
   );
 };

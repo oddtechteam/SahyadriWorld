@@ -59,12 +59,12 @@ const slides = [
   {
     img: "assets/img/sah/DSC09151_11zon_11zon.webp",
     title: "Joyful Gymnastics Stars",
-    text: "Motivated students passionately practicing group gymnastics at Sahyadri World School.",
+    text: "Motivated students passionately practicing group gymnastics at The Sahyadri School.",
   },
   {
     img: "assets/img/sah/A2_11zon_11zon (2).webp",
     title: "Celebrating the Spirit of Sahyadri Through Dance",
-    text: "Students perform a powerful traditional dance celebrating cultural arts nurtured by Sahyadri World School.",
+    text: "Students perform a powerful traditional dance celebrating cultural arts nurtured by The Sahyadri School.",
   },
 
 

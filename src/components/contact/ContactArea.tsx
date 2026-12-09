@@ -29,7 +29,7 @@
 //                   {/* Nighoje , Tal-Khed<br />
 //                   PCMC , Bhosri        */}
 
-//                   Sahyadri World School, Shine City, Chikhali, Vitthal Nagar, Pimpri-Chinchwad, Maharashtra 411062
+//                   The Sahyadri School, Shine City, Chikhali, Vitthal Nagar, Pimpri-Chinchwad, Maharashtra 411062
 
                  
 //                 </h4>
@@ -80,11 +80,11 @@
 
 //                   <br />
 //                   <a
-//                     href="https://www.sahyadriworldschool.com"
+//                     href="https://www.thesahyadrischool.com"
 //                     target="_blank"
 //                     rel="noreferrer"
 //                   >
-//                     www.sahyadriworldschool.com
+//                     www.thesahyadrischool.com
 //                   </a>
 //                 </h4>
 //               </div>
@@ -193,7 +193,7 @@
 //                   margin: 0,
 //                 }}
 //               >
-//                 Sahyadri World School, Shine City, Chikhali, Vitthal Nagar,
+//                 The Sahyadri School, Shine City, Chikhali, Vitthal Nagar,
 //                 Pimpri-Chinchwad, Maharashtra 411062
 //               </h4>
 //             </div>
@@ -260,7 +260,7 @@
 //       <br />
 
 //       <a
-//         href="https://www.sahyadriworldschool.com"
+//         href="https://www.thesahyadrischool.com"
 //         target="_blank"
 //         rel="noreferrer"
 //         style={{
@@ -268,7 +268,7 @@
 //           textDecoration: "none",
 //         }}
 //       >
-//         www.sahyadriworldschool.com
+//         www.thesahyadrischool.com
 //       </a>
 //     </h4>
 //   </div>
@@ -411,9 +411,9 @@ const ContactArea = () => {
               >
                 School Location
               </h5>
-              <img
+              <img loading="lazy" decoding="async"
                 src="assets/img/small-line.png"
-                alt="divider"
+                alt=""
                 className="img-fluid mx-auto d-block mb-3"
                 style={{ maxWidth: "110px" }}
               />
@@ -425,7 +425,7 @@ const ContactArea = () => {
                   margin: 0,
                 }}
               >
-                Sahyadri World School, Shine City, Chikhali, Vitthal Nagar,
+                The Sahyadri School, Shine City, Chikhali, Vitthal Nagar,
                 Pimpri-Chinchwad, Maharashtra 411062
               </h4>
             </div>
@@ -459,9 +459,9 @@ const ContactArea = () => {
               >
                 Get in Touch
               </h5>
-              <img
+              <img loading="lazy" decoding="async"
                 src="assets/img/small-line.png"
-                alt="divider"
+                alt=""
                 className="img-fluid mx-auto d-block mb-3"
                 style={{ maxWidth: "110px" }}
               />
@@ -506,7 +506,7 @@ const ContactArea = () => {
                 <br />
 
                 <a
-                  href="https://www.sahyadriworldschool.com"
+                  href="https://www.thesahyadrischool.com"
                   target="_blank"
                   rel="noreferrer"
                   style={{
@@ -516,7 +516,7 @@ const ContactArea = () => {
                     textTransform: "lowercase",   
                   }}
                 >
-                  www.sahyadriworldschool.com
+                  www.thesahyadrischool.com
                 </a>
               </h4>
             </div>
@@ -544,9 +544,9 @@ const ContactArea = () => {
                   backgroundColor: "#e9f4ff",
                 }}
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src="assets/img/call.png"
-                  alt="call icon"
+                  alt=""
                   className="img-fluid"
                   style={{
                     width: "30px",
@@ -565,9 +565,9 @@ const ContactArea = () => {
               >
                 Contact Numbers
               </h5>
-              <img
+              <img loading="lazy" decoding="async"
                 src="assets/img/small-line.png"
-                alt="divider"
+                alt=""
                 className="img-fluid mx-auto d-block mb-3"
                 style={{ maxWidth: "110px" }}
               />

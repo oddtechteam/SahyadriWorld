@@ -1,1 +1,1 @@
-# SahyadriWorld
+# The Sahyadri School

@@ -207,7 +207,7 @@ const RecentActivities = () => {
               touchX.current = null;
             }}
           >
-            <img
+            <img loading="lazy" decoding="async"
               key={current.images[open.photo]}
               src={current.images[open.photo]}
               alt={`${current.title} ${open.photo + 1}`}

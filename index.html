@@ -3,16 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sahyadri World School</title>
-    <meta name="description" content="Sahyadri World School, Chikhali, Pimpri-Chinchwad – holistic education with modern infrastructure, sports, arts, day boarding and caring teachers. Admissions open for 2026–27." />
+    <!-- Title, description, canonical, Open Graph and Twitter tags are set per route by src/seo/Seo.tsx -->
     <meta name="theme-color" content="#0c2e52" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sahyadri World School" />
-    <meta property="og:title" content="Sahyadri World School – Admissions Open 2026–27" />
-    <meta property="og:description" content="Holistic education with modern infrastructure, sports, arts, day boarding and caring teachers in Chikhali, Pimpri-Chinchwad." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "The Sahyadri School",
+        "url": "https://www.thesahyadrischool.com/",
+        "logo": "https://www.thesahyadrischool.com/assets/img/logo/SHS.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shine City, Chikhali, Vitthal Nagar",
+          "addressLocality": "Pimpri-Chinchwad",
+          "addressRegion": "Maharashtra",
+          "postalCode": "411062",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/assets/img/logo/shs-tab.png" />
+    <link rel="manifest" href="/manifest.json" />
   </head>
   <body>
     <div id="root"></div>

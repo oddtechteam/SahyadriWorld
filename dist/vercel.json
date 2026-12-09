@@ -1,0 +1,27 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.sahyadriworldschool.com" }],
+      "destination": "https://www.thesahyadrischool.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "sahyadriworldschool.com" }],
+      "destination": "https://www.thesahyadrischool.com/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/register",
+      "destination": "/Enquire-Now",
+      "statusCode": 301
+    },
+    {
+      "source": "/Register",
+      "destination": "/Enquire-Now",
+      "statusCode": 301
+    }
+  ]
+}

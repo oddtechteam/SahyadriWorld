@@ -13,9 +13,9 @@ const FooterOne = ({style_2} : any) => {
                             <div className="single-footer-widget">
                                 <div className="widget-head">
                                     <Link to="/">
-                                        {style_2 ? <img src="assets/img/logo/black-logo-2.svg" alt="img" /> 
+                                        {style_2 ? <img loading="lazy" decoding="async" src="assets/img/logo/SHS.webp" alt="The Sahyadri School logo" /> 
                                         :                                        
-                                        <img src="assets/img/logo/white-logo.svg" alt="img" />
+                                        <img loading="lazy" decoding="async" src="assets/img/logo/SHS.webp" alt="The Sahyadri School logo" />
                                         }
                                     </Link>
                                 </div>
@@ -53,7 +53,7 @@ const FooterOne = ({style_2} : any) => {
                                    <h3>Quick Link</h3>
                                 </div>
                                 <ul className="list-area">
-                                    <li><Link to="/about">About Sahyadriworldschool</Link></li>
+                                    <li><Link to="/about">About The Sahyadri School</Link></li>
                                     <li><Link to="/instructor">Instructors</Link></li>
                                     <li><Link to="/courses">Best Courses</Link></li>
                                     <li><Link to="/contact">Student Reviews</Link></li>
@@ -89,12 +89,12 @@ const FooterOne = ({style_2} : any) => {
                     </div>
                 </div>
                 <div className={`footer-bottom wow fadeInUp ${style_2 ? "style-4" : ""}`} data-wow-delay=".3s">
-                    <p>Copyright © <Link to="/">Sahyadriworldschool</Link>, all rights reserved.</p>
+                    <p>Copyright © <Link to="/">The Sahyadri School</Link>, all rights reserved.</p>
                 </div>
             </div>
             <div className={`footer-name ${style_2 ? "style-2" : ""}`}>
                 <h2>
-                    Sahyadriworldschool
+                    The Sahyadri School
                 </h2>
             </div>
         </footer>

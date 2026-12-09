@@ -28,7 +28,7 @@ const HeaderOne = () => {
                         <div className="header-left">
                             <div className="logo" >
                                 <Link to="/" className="header-logo">
-                                    <img style={{width:'50%'}} src="assets/img/logo/SHS_11zon.webp" alt="logo-img" />
+                                    <img style={{width:'50%'}} src="assets/img/logo/SHS.webp" alt="The Sahyadri School logo" />
                                 </Link>
                             </div>
                    

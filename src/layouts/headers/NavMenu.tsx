@@ -26,7 +26,7 @@ const NavMenu = () => {
                               <div key={sub_i} className="col-lg-3 homemenu">
                               <div className="homemenu-thumb">
                                   <Link to={sub_item.link?? ""}>
-                                      <img src={sub_item.demo_img} alt="img" />
+                                      <img loading="lazy" decoding="async" src={sub_item.demo_img} alt="" />
                                   </Link>
                               </div>
                               <div className="homemenu-content text-center">

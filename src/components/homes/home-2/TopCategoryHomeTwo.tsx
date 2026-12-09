@@ -52,7 +52,7 @@ const infraItems: InfraItem[] = [
 export default function StackingCards() {
   return (
     <div className="main">
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .main {
           margin: 1vh 0;
         }
@@ -202,7 +202,7 @@ export default function StackingCards() {
             border-radius: 14px;
           }
         }
-      `}</style>
+      ` }} />
 
       {infraItems.map((item, i) => (
         <SingleCard key={i} item={item} index={i} />
@@ -245,7 +245,7 @@ function SingleCard({ item, index }: { item: InfraItem; index: number }) {
 
           <div className="imageContainer">
             <motion.div className="inner" style={{ scale: imgScale }}>
-              <img src={item.img} alt={item.title} />
+              <img loading="lazy" decoding="async" src={item.img} alt={item.title} />
             </motion.div>
           </div>
         </div>

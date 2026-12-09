@@ -12,9 +12,9 @@ const OffCanvas = ({ setOpenCanvas, openCanvas }: any) => {
               <div className="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
                 <div className="offcanvas__logo">
                   <Link to="/">
-                    <img
-                      src="assets/img/logo/SHS_11zon.webp"
-                      alt="Sahyadri World School Logo"
+                    <img loading="lazy" decoding="async"
+                      src="assets/img/logo/SHS.webp"
+                      alt="The Sahyadri School Logo"
                       style={{ width: "150px" }}
                     />
                   </Link>
@@ -31,7 +31,7 @@ const OffCanvas = ({ setOpenCanvas, openCanvas }: any) => {
 
               {/* Welcome Message */}
               <h3 className="offcanvas-title" style={{ color: "#0b2b5c" }}>
-                Welcome to Sahyadri World School!
+                Welcome to The Sahyadri School!
               </h3>
               <p
                 style={{
@@ -40,7 +40,7 @@ const OffCanvas = ({ setOpenCanvas, openCanvas }: any) => {
                   lineHeight: "1.6",
                 }}
               >
-              At Sahyadri World School, we inspire curiosity and creativity while nurturing bright minds through innovation, values, and holistic education.
+              At The Sahyadri School, we inspire curiosity and creativity while nurturing bright minds through innovation, values, and holistic education.
               </p>
 
               {/* Social Icons */}
@@ -70,10 +70,10 @@ const OffCanvas = ({ setOpenCanvas, openCanvas }: any) => {
                 <ul className="contact-list">
                   <li>
                     {/* <span>📍 Address:</span> <br />
-                    Sahyadri World School <br />
+                    The Sahyadri School <br />
                     Near Shivaji Nagar, Nashik Road, <br />
                     Maharashtra, India – 422101 */}
-                    Sahyadri World School, Shine City, Chikhali, Vitthal Nagar, Pimpri-Chinchwad, Maharashtra 411062
+                    The Sahyadri School, Shine City, Chikhali, Vitthal Nagar, Pimpri-Chinchwad, Maharashtra 411062
 
                   </li>
                   <li>
@@ -91,7 +91,7 @@ const OffCanvas = ({ setOpenCanvas, openCanvas }: any) => {
                       style={{ color: "#0077cc" }}
                     >
                       {/* info@sahyadriworldschool.in */}
-                      admin@sahyadriworldschool.com 
+                      admin@thesahyadrischool.com 
                     </a>
                   </li>
                   <li>

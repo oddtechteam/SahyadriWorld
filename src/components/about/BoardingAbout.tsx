@@ -80,7 +80,7 @@ const DayBoarding = () => {
           <div className="col-lg-6 wow fadeInUp">
             <span className="db-eyebrow">Optional Program</span>
             <h2 className="db-title">Day Boarding Program</h2>
-            <p className="db-school">Sahyadri World School</p>
+            <p className="db-school">The Sahyadri School</p>
 
             <p className="db-tagline">
               “Where Every Child's Potential Blossoms into Excellence”
@@ -104,7 +104,7 @@ const DayBoarding = () => {
               <span className="db-optional">Optional</span>
             </div>
 
-            <Link to="/register" className="db-btn">
+            <Link to="/Enquire-Now" className="db-btn">
               Register Now <FaArrowRight />
             </Link>
           </div>

@@ -1,3 +1,4 @@
+import LazyVideo from "../../../common/LazyVideo";
 import { useCallback, useEffect, useState } from "react";
 import { videos } from "../../gallery/videos";
 import "./HomeVideos.css";
@@ -65,7 +66,7 @@ const HomeVideos = () => {
                     if (e.key === "Enter") setOpen(index);
                   }}
                 >
-                  <video
+                  <LazyVideo
                     src={`${item.src}#t=0.5`}
                     muted
                     loop

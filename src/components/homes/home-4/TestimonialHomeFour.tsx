@@ -14,7 +14,7 @@ const TestimonialHomeFour = () => {
                         Students Reviews
                     </h6>
                     <h2 className="wow fadeInUp" data-wow-delay=".3s">
-                        What Students Say Sahyadriworldschool
+                        What Students Say The Sahyadri School
                     </h2>
                 </div>
                 <Swiper

@@ -20,7 +20,7 @@ const NewsletterHomeOne = () => {
                             Newsletter Subscribe 
                         </h6>
                         <h2 className="text-white wow fadeInUp" data-wow-delay=".3s">
-                            Get Started With Sahyadriworldschool <br />
+                            Get Started With The Sahyadri School <br />
                             to bright your career!
                         </h2>
                     </div>

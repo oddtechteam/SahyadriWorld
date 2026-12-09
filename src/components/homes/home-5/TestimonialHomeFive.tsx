@@ -120,7 +120,7 @@ const TestimonialHomeFive = () => {
               data-wow-delay=".3s"
               style={{ color: "#003366" }}
             >
-              What Parents Say About Sahyadri World School
+              What Parents Say About The Sahyadri School
             </h3>
             <p className="tv2-subtitle wow fadeInUp" data-wow-delay=".4s">
               Real words from the families who are part of our school.

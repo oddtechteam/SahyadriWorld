@@ -3,7 +3,9 @@ import React, { ChangeEvent, useState, useEffect } from "react";
 import Swal from "sweetalert2";
 
 /* ================== CONFIG ================== */
-const API_BASE_URL = "http://localhost:4000"; // Backend server URL
+// const API_BASE_URL = "http://localhost:4000"; // Backend server URL
+const API_BASE_URL = "https://api.sahyadriworldschool.com/api/v1";
+
 const ADMISSION_FEE = 500; // ₹500
 
 /* -------------------- Types -------------------- */
@@ -356,18 +358,9 @@ const RegisterForm: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // CORRECTED Payment Integration
-  const initiatePayment = async () => {
-    if (!validateStep(4)) {
-      Swal.fire("Error", "Please complete all required fields", "error");
-      return;
-    }
-
-    setIsSubmitting(true);
-    setPaymentStatus('processing');
-
+  // Submit application to backend
+  const submitApplication = async (): Promise<string | null> => {
     try {
-      // Step 1: Submit application to backend
       const formDataToSend = new FormData();
       
       // Append all form fields
@@ -390,7 +383,7 @@ const RegisterForm: React.FC = () => {
       });
 
       console.log("Submitting application...");
-      const submitResponse = await fetch(`${API_BASE_URL}/submit-application`, {
+      const submitResponse = await fetch(`${API_BASE_URL}/admissions/submit-application`, {
         method: 'POST',
         body: formDataToSend,
       });
@@ -410,17 +403,30 @@ const RegisterForm: React.FC = () => {
         throw new Error(submitResult.message || 'Failed to submit application');
       }
 
-      const appId = submitResult.application_id;
-      setApplicationId(appId);
+      return submitResult.application_id;
 
-      // Step 2: Create payment order
+    } catch (error: any) {
+      console.error('Application submission error:', error);
+      Swal.fire({
+        title: "Submission Error",
+        text: error.message || "Failed to submit application. Please try again.",
+        icon: "error",
+        confirmButtonColor: "#dc3545",
+      });
+      return null;
+    }
+  };
+
+  // Create payment
+  const createPayment = async (appId: string) => {
+    try {
       const paymentData = {
         application_id: appId,
-        amount: ADMISSION_FEE, // Backend will convert to paise
+        amount: ADMISSION_FEE,
       };
 
       console.log("Creating payment order...", paymentData);
-      const paymentResponse = await fetch(`${API_BASE_URL}/create-order`, {
+      const paymentResponse = await fetch(`${API_BASE_URL}/payment/intiate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -447,6 +453,35 @@ const RegisterForm: React.FC = () => {
       }
 
     } catch (error: any) {
+      console.error('Payment creation error:', error);
+      throw error;
+    }
+  };
+
+  // Payment Integration
+  const initiatePayment = async () => {
+    if (!validateStep(4)) {
+      Swal.fire("Error", "Please complete all required fields", "error");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setPaymentStatus('processing');
+
+    try {
+      // Step 1: Submit application to backend
+      const appId = await submitApplication();
+      
+      if (!appId) {
+        throw new Error('Failed to get application ID');
+      }
+
+      setApplicationId(appId);
+
+      // Step 2: Create payment
+      await createPayment(appId);
+
+    } catch (error: any) {
       console.error('Payment error:', error);
       setPaymentStatus('failed');
       
@@ -462,52 +497,124 @@ const RegisterForm: React.FC = () => {
   };
 
   // Check for payment callback on component mount
-  useEffect(() => {
-    const checkPaymentStatus = async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const transactionId = urlParams.get('transaction_id');
-      const paymentSuccess = urlParams.get('payment_success');
-      
-      console.log("URL Params:", { transactionId, paymentSuccess });
+  // Replace the entire useEffect with this:
 
-      if (transactionId || paymentSuccess === 'true') {
-        try {
-          // If we have an application ID, check status
-          if (applicationId) {
-            const statusResponse = await fetch(`${API_BASE_URL}/check-payment/${applicationId}`);
-            if (statusResponse.ok) {
-              const statusResult = await statusResponse.json();
-              
-              if (statusResult.success && statusResult.application.payment_status === 'paid') {
-                setPaymentStatus('success');
-                
-                Swal.fire({
-                  title: "Payment Successful!",
-                  text: "Your application has been submitted successfully!",
-                  icon: "success",
-                  confirmButtonColor: "#28a745",
-                });
-              }
-            }
-          } else if (transactionId) {
-            // Try to get application details from transaction
+useEffect(() => {
+  const checkPaymentStatus = () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const paymentParam = urlParams.get('payment');
+    const applicationIdParam = urlParams.get('application_id');
+    const orderIdParam = urlParams.get('order_id');
+    const errorParam = urlParams.get('error');
+
+    console.log("Frontend URL Parameters:", {
+      paymentParam,
+      applicationIdParam,
+      orderIdParam,
+      errorParam
+    });
+
+    // Handle payment redirects
+    if (paymentParam === 'success' && applicationIdParam) {
+      setPaymentStatus('success');
+      setApplicationId(applicationIdParam);
+      
+      // Clear URL parameters
+      window.history.replaceState({}, '', window.location.pathname);
+      
+      Swal.fire({
+        title: "Payment Successful!",
+        text: "Your application has been submitted successfully!",
+        icon: "success",
+        confirmButtonColor: "#28a745",
+      });
+      return;
+    } 
+    else if (paymentParam === 'failed') {
+      setPaymentStatus('failed');
+      if (applicationIdParam) setApplicationId(applicationIdParam);
+      
+      // Clear URL parameters
+      window.history.replaceState({}, '', window.location.pathname);
+      
+      Swal.fire({
+        title: "Payment Failed",
+        html: `
+          <div style="text-align: left;">
+            <p>${errorParam || "Payment could not be processed."}</p>
+            ${applicationIdParam && `<p><strong>Application ID:</strong> ${applicationIdParam}</p>`}
+            ${orderIdParam && `<p><strong>Order ID:</strong> ${orderIdParam}</p>`}
+            <p style="margin-top: 15px; color: #666; font-size: 14px;">
+              Please try again or contact support.
+            </p>
+          </div>
+        `,
+        icon: "error",
+        confirmButtonColor: "#dc3545",
+      });
+      return;
+    }
+    else if (paymentParam === 'processing') {
+      setPaymentStatus('processing');
+      if (applicationIdParam) {
+        setApplicationId(applicationIdParam);
+        
+        // Poll for status update
+        setTimeout(() => {
+          if (applicationIdParam) {
+            checkPaymentStatusInDatabase(applicationIdParam);
+          }
+        }, 3000);
+      }
+      return;
+    }
+
+    // If we have an application ID stored, check its status
+    if (applicationId) {
+      checkPaymentStatusInDatabase(applicationId);
+    }
+  };
+
+  const checkPaymentStatusInDatabase = async (appId: string) => {
+    try {
+      console.log(`Checking payment status for: ${appId}`);
+      const statusResponse = await fetch(`${API_BASE_URL}/payment/status/${appId}`);
+      
+      if (statusResponse.ok) {
+        const statusResult = await statusResponse.json();
+        
+        if (statusResult.success && statusResult.application) {
+          const { payment_status } = statusResult.application;
+          
+          if (payment_status === 'paid') {
             setPaymentStatus('success');
-            
             Swal.fire({
               title: "Payment Successful!",
-              text: `Transaction ID: ${transactionId}`,
+              text: "Your payment has been confirmed!",
               icon: "success",
               confirmButtonColor: "#28a745",
             });
+          } else if (payment_status === 'failed') {
+            setPaymentStatus('failed');
+            Swal.fire({
+              title: "Payment Failed",
+              text: "Your payment could not be processed.",
+              icon: "error",
+              confirmButtonColor: "#dc3545",
+            });
+          } else if (payment_status === 'processing') {
+            // Continue checking
+            setTimeout(() => checkPaymentStatusInDatabase(appId), 5000);
           }
-        } catch (error) {
-          console.error('Error checking payment status:', error);
         }
       }
-    };
+    } catch (error) {
+      console.error('Error checking payment status:', error);
+    }
+  };
 
-    checkPaymentStatus();
-  }, [applicationId]);
+  checkPaymentStatus();
+}, [applicationId]);
 
   // Render success screen
   if (paymentStatus === 'success') {
@@ -537,13 +644,13 @@ const RegisterForm: React.FC = () => {
             <i className="fas fa-check-circle"></i>
           </div>
           
-          <h1 style={{ 
+          <h2 style={{ 
             color: '#2c3e50',
             marginBottom: '20px',
             fontSize: '32px'
           }}>
             Application Submitted Successfully!
-          </h1>
+          </h2>
           
           <div style={{
             background: '#f8f9fa',
@@ -572,7 +679,7 @@ const RegisterForm: React.FC = () => {
             fontSize: '16px',
             lineHeight: '1.6'
           }}>
-            Thank you for submitting the admission form for Sahyadri World School. 
+            Thank you for submitting the admission form for The Sahyadri School. 
             We have received your payment and application. Our admissions team will 
             review your application and contact you within 3-5 working days.
           </p>
@@ -640,7 +747,7 @@ const RegisterForm: React.FC = () => {
       minHeight: '100vh'
     }}>
       {/* Inline Styles */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .card {
           max-width: 1100px;
           margin: 0 auto;
@@ -857,11 +964,11 @@ const RegisterForm: React.FC = () => {
             flex-direction: column;
           }
         }
-      `}</style>
+      ` }} />
 
       <div className="card">
         <header style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <h1 className="title">Sahyadri World School - Admission Form</h1>
+          <h2 className="title">The Sahyadri School - Admission Form</h2>
           <div className="subtitle">
             Admission Form Fee: <strong>₹{ADMISSION_FEE}</strong> | 
             Powered by PhonePe Payment Gateway
@@ -1566,85 +1673,89 @@ const RegisterForm: React.FC = () => {
               </div>
 
               <div className="form-group" style={{ gridColumn: '1 / -1' }}>
-                <label className="form-label">Siblings Information</label>
-                <div style={{ marginTop: '10px' }}>
-                  {formData.siblings.map((sibling, index) => (
-                    <div key={sibling.id} style={{ 
-                      background: '#f8f9fa', 
-                      padding: '15px', 
-                      borderRadius: '8px',
-                      marginBottom: '10px',
-                      border: '1px solid #e9ecef'
-                    }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                        <strong>Sibling {index + 1}</strong>
-                        {formData.siblings.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => removeSibling(sibling.id)}
-                            style={{
-                              background: '#dc3545',
-                              color: 'white',
-                              border: 'none',
-                              borderRadius: '4px',
-                              padding: '2px 8px',
-                              cursor: 'pointer',
-                              fontSize: '12px'
-                            }}
-                          >
-                            Remove
-                          </button>
-                        )}
-                      </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
-                        <input
-                          type="text"
-                          placeholder="Name"
-                          value={sibling.name}
-                          onChange={(e) => updateSibling(sibling.id, 'name', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
-                        />
-                        <input
-                          type="text"
-                          placeholder="Age"
-                          value={sibling.age}
-                          onChange={(e) => updateSibling(sibling.id, 'age', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
-                        />
-                        <input
-                          type="text"
-                          placeholder="Class"
-                          value={sibling.std}
-                          onChange={(e) => updateSibling(sibling.id, 'std', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
-                        />
-                        <input
-                          type="text"
-                          placeholder="Institution"
-                          value={sibling.institution}
-                          onChange={(e) => updateSibling(sibling.id, 'institution', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={addSibling}
-                    style={{
-                      background: '#28a745',
-                      color: 'white',
-                      border: 'none',
-                      padding: '8px 15px',
-                      borderRadius: '4px',
-                      cursor: 'pointer',
-                      marginTop: '10px'
-                    }}
-                  >
-                    + Add Sibling
-                  </button>
-                </div>
-              </div>
+  <label className="form-label">Siblings Information</label>
+  <div style={{ marginTop: '10px', color:"black" }}>
+    {formData.siblings.map((sibling, index) => (
+      <div key={sibling.id} style={{ 
+        background: '#f8f9fa', 
+        padding: '15px', 
+        borderRadius: '8px',
+        marginBottom: '10px',
+        border: '1px solid #e9ecef'
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+          <strong>Sibling {index + 1}</strong>
+          {formData.siblings.length > 1 && (
+            <button
+              type="button"
+              onClick={() => removeSibling(sibling.id)}
+              style={{
+                background: '#dc3545',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                padding: '2px 8px',
+                cursor: 'pointer',
+                fontSize: '12px'
+              }}
+            >
+              Remove
+            </button>
+          )}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
+          <input
+            type="text"
+            name={`sibling-name-${sibling.id}`}
+            placeholder="Name"
+            value={sibling.name}
+            onChange={(e) => updateSibling(sibling.id, 'name', e.target.value)}
+            style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
+          />
+          <input
+            type="text"
+            name={`sibling-age-${sibling.id}`}
+            placeholder="Age"
+            value={sibling.age}
+            onChange={(e) => updateSibling(sibling.id, 'age', e.target.value)}
+            style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
+          />
+          <input
+            type="text"
+            name={`sibling-class-${sibling.id}`}
+            placeholder="Class"
+            value={sibling.std}
+            onChange={(e) => updateSibling(sibling.id, 'std', e.target.value)}
+            style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
+          />
+          <input
+            type="text"
+            name={`sibling-institution-${sibling.id}`}
+            placeholder="Institution"
+            value={sibling.institution}
+            onChange={(e) => updateSibling(sibling.id, 'institution', e.target.value)}
+            style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
+          />
+        </div>
+      </div>
+    ))}
+    <button
+      type="button"
+      onClick={addSibling}
+      style={{
+        background: '#28a745',
+        color: 'white',
+        border: 'none',
+        padding: '8px 15px',
+        borderRadius: '4px',
+        cursor: 'pointer',
+        marginTop: '10px'
+      }}
+    >
+      + Add Sibling
+    </button>
+  </div>
+</div>
 
               <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                 <label className="form-label">Previous Education</label>
@@ -1683,28 +1794,28 @@ const RegisterForm: React.FC = () => {
                           placeholder="Year"
                           value={edu.year}
                           onChange={(e) => updatePreviousEducation(edu.id, 'year', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
+                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
                         />
                         <input
                           type="text"
                           placeholder="School Name"
                           value={edu.school}
                           onChange={(e) => updatePreviousEducation(edu.id, 'school', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
+                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
                         />
                         <input
                           type="text"
                           placeholder="Standard"
                           value={edu.standard}
                           onChange={(e) => updatePreviousEducation(edu.id, 'standard', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
+                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
                         />
                         <input
                           type="text"
                           placeholder="Marks %"
                           value={edu.marks}
                           onChange={(e) => updatePreviousEducation(edu.id, 'marks', e.target.value)}
-                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px' }}
+                          style={{ padding: '8px', border: '1px solid #ddd', borderRadius: '4px',color:"black" }}
                         />
                       </div>
                     </div>
@@ -1904,12 +2015,12 @@ const RegisterForm: React.FC = () => {
                 <h3 style={{ color: '#1a4b8c', marginBottom: '15px' }}>Declaration</h3>
                 <p>
                   I, <strong>{formData.fatherName || '________________'}</strong> and <strong>{formData.motherName || '________________'}</strong> wish to admit our Son / Daughter / Ward
-                  <strong> {formData.firstName} {formData.lastName || '________________'}</strong> into Sahyadri World School.
+                  <strong> {formData.firstName} {formData.lastName || '________________'}</strong> into The Sahyadri School.
                 </p>
                 
                 <p style={{ marginTop: '15px' }}>
                   I hereby declare that the information given in this application is true and correct to the best of my knowledge.
-                  I agree to abide by the rules and regulations of Sahyadri World School. I understand that the admission form fee of ₹500 is non-refundable.
+                  I agree to abide by the rules and regulations of The Sahyadri School. I understand that the admission form fee of ₹500 is non-refundable.
                 </p>
                 
                 <div style={{ 

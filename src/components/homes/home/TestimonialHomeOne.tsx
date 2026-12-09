@@ -15,7 +15,7 @@ const TestimonialHomeOne = () => {
               data-wow-delay=".3s"
               style={{ fontSize: "28px", lineHeight: "1.3", marginBottom: "20px" }}
             >
-              What Parents and Students Say <br /> About Sahyadri World School
+              What Parents and Students Say <br /> About The Sahyadri School
             </h2>
           </div>
 
@@ -71,7 +71,7 @@ const TestimonialHomeOne = () => {
                       marginTop: "10px",
                     }}
                   >
-                    “Sahyadri World School provides an excellent balance of academics
+                    “The Sahyadri School provides an excellent balance of academics
                     and activities. My child has grown confident and responsible under
                     the guidance of wonderful teachers.”
                   </p>

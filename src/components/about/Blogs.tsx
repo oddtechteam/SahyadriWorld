@@ -5,7 +5,7 @@ const AboutSahyadri = () => {
       title: "CBSE Curriculum with Modern Teaching Techniques",
       img: "/assets/img/sah/DSC08830_11zon.webp",
       description:
-        " At Sahyadri World School, we follow the CBSE curriculum with modern teaching methods that foster learning, creativity, and innovation for global excellence.",
+        " At The Sahyadri School, we follow the CBSE curriculum with modern teaching methods that foster learning, creativity, and innovation for global excellence.",
     },
     {
       title:
@@ -18,7 +18,7 @@ const AboutSahyadri = () => {
       title: "Safe & Eco-Friendly Campus",
       img: "/assets/img/sah/school_11zon.webp",
       description:
-        "At Sahyadri World School, our eco-friendly campus ensures safety, sustainability, and a positive space for confident learning and growth.",
+        "At The Sahyadri School, our eco-friendly campus ensures safety, sustainability, and a positive space for confident learning and growth.",
     },
     {
       title: "Balanced Teacher-Student Ratio for Focused Learning",
@@ -36,7 +36,7 @@ const AboutSahyadri = () => {
       title: "Day Care & Extended Hours for All Age Groups",
       img: "/assets/img/imgnew/IMG_6904_11zon_11zon (1).webp",
       description:
-        " Sahyadri World School offers day care and extended hours, ensuring comfort, learning, and safety for every child.",
+        " The Sahyadri School offers day care and extended hours, ensuring comfort, learning, and safety for every child.",
     },
   ];
 
@@ -54,13 +54,13 @@ const AboutSahyadri = () => {
           className="fw-bold mb-3"
           style={{ fontSize: "2.5rem", color: "#007DC5" }}
         >
-          Sahyadri World School
+          The Sahyadri School
         </h2>
         <p
           className="text-muted mx-auto"
           style={{ maxWidth: "700px", fontSize: "1.1rem" }}
         >
-          “Welcome to Sahyadri World School Where Learning Inspires Excellence”
+          “Welcome to The Sahyadri School Where Learning Inspires Excellence”
         </p>
       </div>
 
@@ -81,7 +81,7 @@ const AboutSahyadri = () => {
                   (e.currentTarget.style.transform = "translateY(0)")
                 }
               >
-                <img
+                <img loading="lazy" decoding="async"
                   src={point.img}
                   alt={point.title}
                   className="card-img-top"

@@ -38,7 +38,7 @@ const Preloader = () => {
     >
       <div className="preloader-content" style={{ textAlign: "center" }}>
         <img
-          src="/assets/img/logo/SHS_11zon.webp"
+          src="/assets/img/logo/SHS.webp"
           alt="Sahyadri Logo"
           className="preloader-logo"
           style={{

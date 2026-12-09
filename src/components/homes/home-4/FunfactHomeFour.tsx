@@ -130,7 +130,7 @@ const FunfactHomeFour = () => {
 
           <div className="meet-fun-wrapper">
             <div className="main-bg-shape">
-              <img style={{borderRadius:'20px'}} src="assets/img/meet-fun-main-bg_11zon.webp" alt="img" />
+              <img loading="lazy" decoding="async" style={{borderRadius:'20px'}} src="assets/img/meet-fun-main-bg_11zon.webp" alt="" />
             </div>
 
             <div className="row g-0 justify-content-between align-items-center">
@@ -201,9 +201,9 @@ const FunfactHomeFour = () => {
                 data-wow-delay=".5s"
               >
                 <div className="meet-fun-image text-center">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="assets/img/WhyUs.png"
-                    alt="img"
+                    alt="Students in school uniform holding trophies"
                     className="img-fluid"
                   />
                 </div>

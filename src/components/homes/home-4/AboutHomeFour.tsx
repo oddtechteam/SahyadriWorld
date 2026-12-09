@@ -13,7 +13,7 @@ const AboutHomeFour = () => {
                             <div className="about-content">
                                 <div className="section-title mb-0 color-pink">
                                     <h6 className="wow fadeInUp">
-                                        About Sahyadriworldschool
+                                        About The Sahyadri School
                                     </h6>
                                     <h2 className="wow fadeInUp" data-wow-delay=".3s">
                                         Building Bright Futures A Journey of Early Education

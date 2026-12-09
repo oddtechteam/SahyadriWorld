@@ -95,7 +95,7 @@ const SchoolEcoSystemSlider = () => {
               <div>
                 <span className="eco-eyebrow">Beyond the Classroom</span>
                 <h2 className="eco-title-main">
-                  Sahyadri World School <span>Growth Hub</span>
+                  The Sahyadri School <span>Growth Hub</span>
                 </h2>
                 <p className="eco-subtitle">
                   Everything your child needs to learn, grow and stay safe, all

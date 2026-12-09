@@ -22,7 +22,7 @@ const AboutHomeOne = () => {
             <div className="col-xl-5 col-lg-6 col-md-6">
               <div className="about-content">
                 <div className="section-title">
-                  <h4 className="wow fadeInUp">About Sahyadri World School</h4>
+                  <h4 className="wow fadeInUp">About The Sahyadri School</h4>
                   <h3 style={{fontSize:'2vw' , color:'#f4c330'}} className="wow fadeInUp" data-wow-delay=".3s">
                     Shaping Bright Minds, <br /> Building a Brighter Future
                   </h3>
@@ -32,7 +32,7 @@ const AboutHomeOne = () => {
                   className="mt-3 mt-md-0 wow fadeInUp"
                   data-wow-delay=".5s"
                 >
-                  At <strong>Sahyadri World School</strong>, we blend academics, innovation, 
+                  At <strong>The Sahyadri School</strong>, we blend academics, innovation, 
                   and values to create confident, creative, and compassionate learners. 
                   With a focus on holistic growth, we prepare students to lead and 
                   succeed in a dynamic world.

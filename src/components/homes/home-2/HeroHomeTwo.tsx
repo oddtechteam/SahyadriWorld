@@ -10,7 +10,7 @@ const OurSchools = () => {
         <video
           className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
           src="assets/img/hero/m1.mp4"
-          poster="/assets/img/about/abtm.webp"
+          poster="/assets/img/about/abtm-rebrand.webp"
           autoPlay
           loop
           muted
@@ -28,7 +28,7 @@ const OurSchools = () => {
           </span>
 
           <h1 className="display-4 fw-bold text-white mb-3 fadeInDown">
-            Sahyadri World School
+            The Sahyadri School
           </h1>
 
           <p
@@ -47,7 +47,7 @@ const OurSchools = () => {
           <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
             <button
               className="admission-btn glow-btn px-5 py-3 fw-bold rounded-pill"
-              onClick={() => (window.location.href = "/register")}
+              onClick={() => (window.location.href = "/Enquire-Now")}
             >
               Admissions Open Now
             </button>
@@ -89,7 +89,7 @@ export default OurSchools;
 //                   for a <span>Brighter Future <img src="assets/img/hero/bar-shape-2.png" alt="shape-img" /></span>
 //                 </h1>
 //                 <p className="wow fadeInUp" data-wow-delay=".5s">
-//                   Sahyadri World School blends academics, innovation, and
+//                   The Sahyadri School blends academics, innovation, and
 //                   values to develop confident, creative, and compassionate learners
 //                   empowering every child to grow beyond the classroom.
 //                 </p>
@@ -187,7 +187,7 @@ export default OurSchools;
 //       <div className="position-relative" style={{ height: "70vh" }}>
 //         <img
 //           src="assets/img/hero/website banner.jpg" // ✅ replace with your image path
-//           alt="Sahyadri World School"
+//           alt="The Sahyadri School"
 //           className="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"
 //         />
 

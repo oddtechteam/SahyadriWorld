@@ -31,7 +31,7 @@ const FooterFive = () => {
                             </h6>
                             <h2 className="text-white wow fadeInUp" data-wow-delay=".3s">
                                 Register To Get Quality Business <br />
-                                Courses with Sahyadriworldschool
+                                Courses with The Sahyadri School
                             </h2>
                         </div>
                         <Link to="/contact" className="theme-btn mt-3 mt-md-0 wow fadeInUp" data-wow-delay=".3s">Get Started Now</Link>
@@ -45,7 +45,7 @@ const FooterFive = () => {
                             <div className="single-footer-widget">
                                 <div className="widget-head">
                                     <Link to="/">
-                                        <img src="assets/img/logo/white-logo-2.svg" alt="img" />
+                                        <img src="assets/img/logo/SHS.webp" alt="img" />
                                     </Link>
                                 </div>
                                 <div className="footer-content">
@@ -65,7 +65,7 @@ const FooterFive = () => {
                         <div className="col-xl-5 col-lg-5 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".4s">
                             <div className="single-footer-widget style-left">
                                 <div className="widget-head">
-                                   <h4>Ready to Get started your business <br /> Coach with Sahyadriworldschool</h4>
+                                   <h4>Ready to Get started your business <br /> Coach with The Sahyadri School</h4>
                                 </div>
                                 <div className="contact-list-area">
                                     <ul>
@@ -107,7 +107,7 @@ const FooterFive = () => {
             <div className="footer-bottom style-3 style-5">
                 <div className="container">
                     <div className="footer-bottom-wrapper">
-                        <p className="wow fadeInUp" data-wow-delay=".3s">Copyright © <Link to="/">Sahyadriworldschool</Link>, all rights reserved.</p>
+                        <p className="wow fadeInUp" data-wow-delay=".3s">Copyright © <Link to="/">The Sahyadri School</Link>, all rights reserved.</p>
                         <ul className="footer-menu wow fadeInUp" data-wow-delay=".5s">
                             <li>
                                 <Link to="/courses">

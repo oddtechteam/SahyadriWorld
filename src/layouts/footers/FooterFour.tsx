@@ -13,7 +13,7 @@ const FooterFour = () => {
                             <div className="single-footer-widget">
                                 <div className="widget-head">
                                     <Link to="/">
-                                        <img src="assets/img/logo/black-logo-2.svg" alt="img" />
+                                        <img src="assets/img/logo/SHS.webp" alt="img" />
                                     </Link>
                                 </div>
                                 <div className="footer-content">
@@ -50,7 +50,7 @@ const FooterFour = () => {
                                    <h3>Quick Link</h3>
                                 </div>
                                 <ul className="list-area">
-                                    <li><Link to="/about">About Sahyadriworldschool</Link></li>
+                                    <li><Link to="/about">About The Sahyadri School</Link></li>
                                     <li><Link to="/instructor">Instructors</Link></li>
                                     <li><Link to="/courses">Best Courses</Link></li>
                                     <li><Link to="/contact">Student Reviews</Link></li>
@@ -86,12 +86,12 @@ const FooterFour = () => {
                     </div>
                 </div>
                 <div className="footer-bottom style-4 wow fadeInUp" data-wow-delay=".3s">
-                    <p>Copyright © <Link to="/">Sahyadriworldschool</Link>, all rights reserved.</p>
+                    <p>Copyright © <Link to="/">The Sahyadri School</Link>, all rights reserved.</p>
                 </div>
             </div>
             <div className="footer-name style-2">
                 <h2>
-                    Sahyadriworldschool
+                    The Sahyadri School
                 </h2>
             </div>
         </footer>

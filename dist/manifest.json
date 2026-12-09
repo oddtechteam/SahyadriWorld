@@ -1,0 +1,11 @@
+{
+  "name": "The Sahyadri School",
+  "short_name": "Sahyadri School",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0c2e52",
+  "icons": [
+    { "src": "/assets/img/logo/shs-tab.png", "sizes": "200x200", "type": "image/png" }
+  ]
+}

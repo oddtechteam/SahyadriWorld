@@ -2,8 +2,10 @@ import React from 'react';
 import FooterTwo from '../../layouts/footers/FooterTwo';
 import HeaderOne from '../../layouts/headers/HeaderOne';
 import BreadcrumbEvent from '../../common/breadcrumb/BreadcrumbEvent';
+import useClientDate from '../../hooks/useClientDate';
 
 const PrivacyPolicy: React.FC = () => {
+  const today = useClientDate();
   const styles = {
     container: {
       fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
@@ -103,7 +105,7 @@ const PrivacyPolicy: React.FC = () => {
       <BreadcrumbEvent title="Privacy & Policy" subtitle="Privacy & Policy" />
     <div style={styles.container}>
       {/* <div style={styles.header}>
-        <h1 style={{fontSize:"30px"}}>Sahyadri World School</h1>
+        <h1 style={{fontSize:"30px"}}>The Sahyadri School</h1>
         <p>Terms and Conditions for Admission</p>
       </div> */}
 
@@ -112,7 +114,7 @@ const PrivacyPolicy: React.FC = () => {
         
         <div style={styles.section}>
           <p style={styles.paragraph}>
-            At <span style={styles.strong}>Sahyadri World School</span>, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our admission form payment services through PhonePe.
+            At <span style={styles.strong}>The Sahyadri School</span>, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our admission form payment services through PhonePe.
           </p>
         </div>
 
@@ -283,13 +285,13 @@ const PrivacyPolicy: React.FC = () => {
           </p>
           <p style={styles.paragraph}><span style={styles.strong}>Email:</span> sahyadriworldschool@gmail.com</p>
           <p style={styles.paragraph}><span style={styles.strong}>Phone:</span> +917057851427</p>
-          <p style={styles.paragraph}><span style={styles.strong}>Address:</span> Sahyadri World School</p>
+          <p style={styles.paragraph}><span style={styles.strong}>Address:</span> The Sahyadri School</p>
           <p style={styles.paragraph}><span style={styles.strong}>Response Time:</span> We will respond to all legitimate requests within 30 days</p>
         </div>
 
         <div style={styles.footer}>
-          <p>© {new Date().getFullYear()} Sahyadri World School. All rights reserved.</p>
-          <p>This Privacy Policy was last updated on: {new Date().toLocaleDateString('en-IN', { 
+          <p suppressHydrationWarning>© {new Date().getFullYear()} The Sahyadri School. All rights reserved.</p>
+          <p>This Privacy Policy was last updated on: {today?.toLocaleDateString('en-IN', { 
             year: 'numeric', 
             month: 'long', 
             day: 'numeric' 

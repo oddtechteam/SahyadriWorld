@@ -1,8 +1,7 @@
 
 
 import { useEffect } from "react";
-import ScrollToTop from "../common/ScrollToTop";    
-import WOW from "wow.js"; 
+import ScrollToTop from "../common/ScrollToTop";
 
 const Wrapper = ({ children }: any) => {
   useEffect(() => {
@@ -17,9 +16,11 @@ const Wrapper = ({ children }: any) => {
   }, []);
  
   useEffect(() => {
-    // Initialize WOW.js for animations
-    const wow = new WOW({ live: false });
-    wow.init();
+    // Initialize WOW.js for animations (browser-only, so loaded here rather than at module scope)
+    import("wow.js").then(({ default: WOW }) => {
+      const wow = new WOW({ live: false });
+      wow.init();
+    });
   }, []);
  
   return (

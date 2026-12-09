@@ -34,7 +34,7 @@
 //           >
 //             <img
 //               src="/assets/img/imgnew/IMG_6916_11zon_11zon.webp"
-//               alt="Day Boarding at Sahyadri World School"
+//               alt="Day Boarding at The Sahyadri School"
 //               className="img-fluid rounded-4 shadow"
 //               style={{
 //                 width: "100%",
@@ -62,7 +62,7 @@
 //               }}
 //             >
 //               Day Boarding at{" "}
-//               <span style={{ color: "#007bff" }}>Sahyadri World School</span>
+//               <span style={{ color: "#007bff" }}>The Sahyadri School</span>
 //             </h2>
 
 //             <p
@@ -73,7 +73,7 @@
 //                 textAlign: "justify",
 //               }}
 //             >
-//               <strong>Sahyadri World School</strong> is a premier{" "}
+//               <strong>The Sahyadri School</strong> is a premier{" "}
 //               <strong>day boarding institution</strong> that harmoniously blends{" "}
 //               <strong>academics, extracurricular activities, and personal care</strong>.
 //               Operating from <strong>8 AM to 6 PM</strong>, the school ensures a nurturing
@@ -148,7 +148,7 @@
 //                 textAlign: "justify",
 //               }}
 //             >
-//               At Sahyadri World School, innovation thrives in our{" "}
+//               At The Sahyadri School, innovation thrives in our{" "}
 //               <strong>AI, Robotics, and 3D Printing Labs</strong>. Students are encouraged
 //               to explore the world of <strong>technology, coding, and design thinking</strong>
 //               through hands-on experiences and real-world problem solving.
@@ -403,7 +403,7 @@ const DayBoarding = () => {
           >
             <img
               src="/assets/img/imgnew/IMG_6916_11zon_11zon.webp"
-              alt="Day Boarding at Sahyadri World School"
+              alt="Day Boarding at The Sahyadri School"
               className="img-fluid rounded-4 shadow"
               style={{
                 width: "100%",
@@ -431,7 +431,7 @@ const DayBoarding = () => {
               }}
             >
               Day Boarding at{" "}
-              <span style={{ color: "#1FA6C6" }}>Sahyadri World School</span>
+              <span style={{ color: "#1FA6C6" }}>The Sahyadri School</span>
             </h2>
 
             <p
@@ -442,7 +442,7 @@ const DayBoarding = () => {
                 textAlign: "justify",
               }}
             >
-              <strong>Sahyadri World School</strong> is a premier{" "}
+              <strong>The Sahyadri School</strong> is a premier{" "}
               <strong>day boarding institution</strong> that harmoniously blends{" "}
               <strong>
                 academics, extracurricular activities, and personal care
@@ -520,7 +520,7 @@ const DayBoarding = () => {
                 textAlign: "justify",
               }}
             >
-              At Sahyadri World School, innovation thrives in our{" "}
+              At The Sahyadri School, innovation thrives in our{" "}
               <strong>AI, Robotics, and 3D Printing Labs</strong>. Students are
               encouraged to explore the world of{" "}
               <strong>technology, coding, and design thinking</strong> through

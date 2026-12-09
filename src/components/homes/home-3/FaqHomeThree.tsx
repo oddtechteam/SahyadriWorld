@@ -1,6 +1,32 @@
+import { FaqJsonLd } from "../../../seo/Seo";
+
+const FAQS = [
+  {
+    id: "One",
+    q: "What curriculum does The Sahyadri School follow?",
+    a: "The Sahyadri School follows a comprehensive CBSE curriculum, designed to promote conceptual learning, creativity, and critical thinking. We integrate academics with life skills, values, and co-curricular programs for holistic development.",
+  },
+  {
+    id: "Two",
+    q: "How can I apply for my child’s admission?",
+    a: "You can apply online through our Admissions page or visit the school campus. Fill out the registration form, submit required documents, and our admissions team will guide you through the process, including interaction and assessment (if applicable).",
+  },
+  {
+    id: "Three",
+    q: "What facilities does the school provide?",
+    a: "The school offers smart classrooms, science and computer labs, a library, sports grounds, art and music rooms, transport services, and a safe, eco-friendly campus designed for interactive and joyful learning.",
+  },
+  {
+    id: "Four",
+    q: "Does the school focus on extracurricular activities?",
+    a: "Yes. The Sahyadri School emphasizes a balance between academics and extracurriculars. Students can participate in sports, arts, music, robotics, and leadership programs, which build confidence, teamwork, and creativity.",
+  },
+];
+
 const FaqHomeThree = () => {
   return (
     <>
+      <FaqJsonLd items={FAQS} />
       <section className="faq-section fix section-padding mt-5 pt-0">
         <div className="container">
           <div className="faq-wrapper style-2">
@@ -17,131 +43,39 @@ const FaqHomeThree = () => {
 
                   <div className="faq-items mt-4 mt-md-0 mb-0">
                     <div className="accordion" id="accordionExample">
-
-                      {/* Question 1 */}
-                      <div className="accordion-item wow fadeInUp" data-wow-delay=".2s">
-                        <h2 className="accordion-header" id="headingOne">
-                          <button
-                            className="accordion-button"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseOne"
-                            aria-expanded="true"
-                            aria-controls="collapseOne"
+                      {FAQS.map((item, i) => {
+                        const open = i === 0;
+                        return (
+                          <div
+                            className={`accordion-item${i === FAQS.length - 1 ? " mb-0" : ""} wow fadeInUp`}
+                            data-wow-delay={`.${(i + 1) * 2}s`}
+                            key={item.id}
                           >
-                            What curriculum does Sahyadri World School follow?
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseOne"
-                          className="accordion-collapse collapse show"
-                          aria-labelledby="headingOne"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div className="accordion-body">
-                            <p>
-                              Sahyadri World School follows a comprehensive CBSE curriculum,
-                              designed to promote conceptual learning, creativity, and critical
-                              thinking. We integrate academics with life skills, values, and
-                              co-curricular programs for holistic development.
-                            </p>
+                            <h2 className="accordion-header" id={`heading${item.id}`}>
+                              <button
+                                className={`accordion-button${open ? "" : " collapsed"}`}
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target={`#collapse${item.id}`}
+                                aria-expanded={open}
+                                aria-controls={`collapse${item.id}`}
+                              >
+                                {item.q}
+                              </button>
+                            </h2>
+                            <div
+                              id={`collapse${item.id}`}
+                              className={`accordion-collapse collapse${open ? " show" : ""}`}
+                              aria-labelledby={`heading${item.id}`}
+                              data-bs-parent="#accordionExample"
+                            >
+                              <div className="accordion-body">
+                                <p>{item.a}</p>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
-
-                      {/* Question 2 */}
-                      <div className="accordion-item wow fadeInUp" data-wow-delay=".4s">
-                        <h2 className="accordion-header" id="headingTwo">
-                          <button
-                            className="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseTwo"
-                            aria-expanded="false"
-                            aria-controls="collapseTwo"
-                          >
-                            How can I apply for my child’s admission?
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseTwo"
-                          className="accordion-collapse collapse"
-                          aria-labelledby="headingTwo"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div className="accordion-body">
-                            <p>
-                              You can apply online through our Admissions page or visit the
-                              school campus. Fill out the registration form, submit required
-                              documents, and our admissions team will guide you through the
-                              process, including interaction and assessment (if applicable).
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Question 3 */}
-                      <div className="accordion-item wow fadeInUp" data-wow-delay=".6s">
-                        <h2 className="accordion-header" id="headingThree">
-                          <button
-                            className="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseThree"
-                            aria-expanded="false"
-                            aria-controls="collapseThree"
-                          >
-                            What facilities does the school provide?
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseThree"
-                          className="accordion-collapse collapse"
-                          aria-labelledby="headingThree"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div className="accordion-body">
-                            <p>
-                              The school offers smart classrooms, science and computer labs,
-                              a library, sports grounds, art and music rooms, transport
-                              services, and a safe, eco-friendly campus designed for
-                              interactive and joyful learning.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Question 4 */}
-                      <div className="accordion-item mb-0 wow fadeInUp" data-wow-delay=".8s">
-                        <h2 className="accordion-header" id="headingFour">
-                          <button
-                            className="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseFour"
-                            aria-expanded="false"
-                            aria-controls="collapseFour"
-                          >
-                            Does the school focus on extracurricular activities?
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseFour"
-                          className="accordion-collapse collapse"
-                          aria-labelledby="headingFour"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div className="accordion-body">
-                            <p>
-                              Yes. Sahyadri World School emphasizes a balance between
-                              academics and extracurriculars. Students can participate in
-                              sports, arts, music, robotics, and leadership programs, which
-                              build confidence, teamwork, and creativity.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
@@ -174,9 +108,9 @@ const FaqHomeThree = () => {
 
       }}
     /> */}
-    <img
+    <img loading="lazy" decoding="async"
   src="assets/img/sah/1_11zon_11zon.webp"
-  alt="FAQ Illustration"
+  alt="Students of The Sahyadri School gathered on the campus steps"
   className="wow img-custom-anim-left"
   style={{
     borderRadius: "30px",
@@ -199,9 +133,9 @@ const FaqHomeThree = () => {
         width: "100%",
       }}
     >
-      <img
+      <img loading="lazy" decoding="async"
         src="/assets/img/imgnew/IMG_6931_11zon11_11zon.webp"
-        alt="Quote Shape"
+        alt="Students and teachers at a school event"
         className="wow img-custom-anim-left"
         style={{
           borderRadius: "30px",
@@ -215,15 +149,13 @@ const FaqHomeThree = () => {
     </div>
 
     {/* CSS for hiding on mobile */}
-    <style>
-      {`
+    <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 768px) {
           .hide-on-mobile {
             display: none !important;
           }
         }
-      `}
-    </style>
+      ` }} />
   </div>
 </div>
 

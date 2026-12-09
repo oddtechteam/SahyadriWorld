@@ -15,8 +15,8 @@ const AboutHomeFive = () => {
               {/* Left Image Section */}
               <div className="col-lg-4">
                 <div className="about-image">
-                  <img
-                    src="assets/img/sah/abtm_11zon (1)_11zon.webp"
+                  <img loading="lazy" decoding="async"
+                    src="assets/img/about/abtm.png"
                     alt="Sahyadri Campus"
                     className="wow img-custom-anim-left"
                     data-wow-duration="1.5s"
@@ -40,7 +40,7 @@ const AboutHomeFive = () => {
               <div className="col-lg-8">
                 <div className="about-content">
                   <div className="section-title color-blue">
-                    <h6 className="wow fadeInUp">About Sahyadri World School</h6>
+                    <h6 className="wow fadeInUp">About The Sahyadri School</h6>
                     <h3 className="wow fadeInUp" data-wow-delay=".3s">
                       Shaping young minds for 23 years with love and learning.
                     </h3>
@@ -65,7 +65,7 @@ const AboutHomeFive = () => {
                     data-wow-delay=".5s"
                     style={{ fontSize: "15px" }}
                   >
-                    Sahyadri World School, operating under the esteemed <strong>SHRI S P DESHMUKH EDUCATION FOUNDATION</strong>, 
+                    The Sahyadri School, operating under the esteemed <strong>SHRI S P DESHMUKH EDUCATION FOUNDATION</strong>, 
                     has been shaping young minds for 23 years with care, knowledge, and inspiration, 
                     empowering every student to dream big and achieve greatness.
                     We are committed to nurturing confident, compassionate, 
@@ -193,7 +193,7 @@ const AboutHomeFive = () => {
                       }}
                     >
                       <p>
-                        <strong>Sahyadri World School</strong> is proudly operated under the 
+                        <strong>The Sahyadri School</strong> is proudly operated under the 
                         <strong> SHRI S P DESHMUKH EDUCATION FOUNDATION</strong>, 
                         continuing a legacy of quality education since 2001.
                       </p>

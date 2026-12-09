@@ -2,8 +2,10 @@ import React from 'react';
 import FooterTwo from '../../layouts/footers/FooterTwo';
 import HeaderOne from '../../layouts/headers/HeaderOne';
 import BreadcrumbEvent from '../../common/breadcrumb/BreadcrumbEvent';
+import useClientDate from '../../hooks/useClientDate';
 
 const TermsAndConditions: React.FC = () => {
+  const today = useClientDate();
   const styles = {
     container: {
       fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
@@ -104,7 +106,7 @@ const TermsAndConditions: React.FC = () => {
 
     <div style={styles.container}>
       {/* <div style={styles.header}>
-        <h1 style={{fontSize:"30px"}}>Sahyadri World School</h1>
+        <h1 style={{fontSize:"30px"}}>The Sahyadri School</h1>
         <p>Terms and Conditions for Admission</p>
       </div> */}
 
@@ -113,7 +115,7 @@ const TermsAndConditions: React.FC = () => {
         
         <div style={styles.section}>
           <p style={styles.paragraph}>
-            Welcome to <span style={styles.strong}>Sahyadri World School</span>. These Terms and Conditions govern your use of our admission form payment services. By submitting the admission form and making payment, you agree to be bound by these terms in their entirety.
+            Welcome to <span style={styles.strong}>The Sahyadri School</span>. These Terms and Conditions govern your use of our admission form payment services. By submitting the admission form and making payment, you agree to be bound by these terms in their entirety.
           </p>
         </div>
 
@@ -191,14 +193,14 @@ const TermsAndConditions: React.FC = () => {
         <div style={styles.section}>
           <h3 style={styles.subheading}>6. Intellectual Property Rights</h3>
           <p style={styles.paragraph}>
-            All content, logos, trademarks, admission forms, and materials on our admission portal are the intellectual property of Sahyadri World School and may not be reproduced, distributed, or used without written permission. Unauthorized use may lead to legal action.
+            All content, logos, trademarks, admission forms, and materials on our admission portal are the intellectual property of The Sahyadri School and may not be reproduced, distributed, or used without written permission. Unauthorized use may lead to legal action.
           </p>
         </div>
 
         <div style={styles.section}>
           <h3 style={styles.subheading}>7. Limitation of Liability</h3>
           <p style={styles.paragraph}>
-            Sahyadri World School shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from:
+            The Sahyadri School shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from:
           </p>
           <ul style={styles.list}>
             <li style={styles.listItem}>Payment failures, technical errors, or system downtime</li>
@@ -236,12 +238,12 @@ const TermsAndConditions: React.FC = () => {
           <p style={styles.paragraph}><span style={styles.strong}>Email:</span> sahyadriworldschool@gmail.com</p>
           <p style={styles.paragraph}><span style={styles.strong}>Phone:</span> +917057851427</p>
           <p style={styles.paragraph}><span style={styles.strong}>Office Hours:</span> Monday to Friday, 9:00 AM to 5:00 PM</p>
-          <p style={styles.paragraph}><span style={styles.strong}>Address:</span> Sahyadri World School</p>
+          <p style={styles.paragraph}><span style={styles.strong}>Address:</span> The Sahyadri School</p>
         </div>
 
         <div style={styles.footer}>
-          <p>© {new Date().getFullYear()} Sahyadri World School. All rights reserved.</p>
-          <p>This document was last updated on: {new Date().toLocaleDateString('en-IN', { 
+          <p suppressHydrationWarning>© {new Date().getFullYear()} The Sahyadri School. All rights reserved.</p>
+          <p>This document was last updated on: {today?.toLocaleDateString('en-IN', { 
             year: 'numeric', 
             month: 'long', 
             day: 'numeric' 

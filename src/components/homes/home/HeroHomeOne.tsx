@@ -23,13 +23,13 @@ const HeroHomeOne = () => {
                 <div className="row">
                     <div className="col-lg-12">
                         <div className="hero-content">
-                            <span className="wow fadeInUp">Welcome to Sahyadriworldschool</span>
+                            <span className="wow fadeInUp">Welcome to The Sahyadri School</span>
                             <h1 className="wow fadeInUp" data-wow-delay=".3s">
                                 Interactive Learning
                                 Engaging Students in
                                 the Digital Age
                             </h1>
-                            <h3 className="wow fadeInUp" data-wow-delay=".5s">Get  2800+ Best Quality Online Courses From Sahyadriworldschool</h3>
+                            <h3 className="wow fadeInUp" data-wow-delay=".5s">Get  2800+ Best Quality Online Courses From The Sahyadri School</h3>
                             <div className="hero-button wow fadeInUp" data-wow-delay=".7s">
                                 <Link to="/courses-details" className="theme-btn hover-white">Find Your Best Courses</Link>
                             </div>

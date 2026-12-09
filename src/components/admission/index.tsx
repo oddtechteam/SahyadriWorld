@@ -9,6 +9,7 @@ import HeaderOne from "../../layouts/headers/HeaderOne";
 // import TopCategoryHomeTwo from "../homes/home-2/TopCategoryHomeTwo";
 import AdmissionApplicationSection from "./AdmissionApplicationSection";
 import AdmissionProcessSection from "./AdmissionProcessSection";
+// import FeeSection from "./FeeSection";
 // import RegisterForm from "../register/RegisterForm";
 // import GalleryArea from "./GalleryArea";
 
@@ -23,6 +24,7 @@ const Admission = () => {
              
       <AdmissionApplicationSection />
       <AdmissionProcessSection />
+      {/* <FeeSection/> */}
   
       <MarqueeOne />    
 

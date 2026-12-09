@@ -8,7 +8,7 @@ const GalleryArea = () => {
           {/* Section Title */}
           <div className="section-title text-center">
             <h6>Photo Gallery</h6>
-            <h2>Life at Sahyadri World School</h2>
+            <h2>Life at The Sahyadri School</h2>
           </div>
 
           {/* Tabs */}
@@ -421,7 +421,7 @@ const GalleryArea = () => {
                   <div className="col-xl-4 col-lg-6 col-md-6" key={i}>
                     <div className="portfolio-item">
                       <div className="portfoio-thumb">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.img}
                           alt={item.title}
                           style={{ borderRadius: "10px", width: "100%", height: "auto" }}
@@ -474,7 +474,7 @@ const GalleryArea = () => {
                   <div className="col-xl-4 col-lg-6 col-md-6" key={i}>
                     <div className="portfolio-item">
                       <div className="portfoio-thumb">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.img}
                           alt={item.title}
                           style={{ borderRadius: "10px", width: "100%" }}
@@ -553,7 +553,7 @@ const GalleryArea = () => {
                   <div className="col-xl-4 col-lg-6 col-md-6" key={i}>
                     <div className="portfolio-item">
                       <div className="portfoio-thumb">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.img}
                           alt={item.title}
                           style={{ borderRadius: "10px", width: "100%" }}
@@ -663,7 +663,7 @@ const GalleryArea = () => {
                   <div className="col-xl-4 col-lg-6 col-md-6" key={i}>
                     <div className="portfolio-item">
                       <div className="portfoio-thumb">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.img}
                           alt={item.title}
                           style={{ borderRadius: "10px", width: "100%" }}
@@ -757,7 +757,7 @@ const GalleryArea = () => {
                   <div className="col-xl-4 col-lg-6 col-md-6" key={i}>
                     <div className="portfolio-item">
                       <div className="portfoio-thumb">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={item.img}
                           alt={item.title}
                           style={{ borderRadius: "10px", width: "100%" }}

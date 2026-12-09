@@ -2,7 +2,7 @@ import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 // Same number as the footer contact details.
 const PHONE = "919049043628";
-const WHATSAPP_TEXT = "Hello, I would like to know more about admissions at Sahyadri World School.";
+const WHATSAPP_TEXT = "Hello, I would like to know more about admissions at The Sahyadri School.";
 
 const FloatingContact = () => {
   return (
@@ -24,7 +24,7 @@ const FloatingContact = () => {
         </a>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .floating-contact {
           position: fixed;
           left: 18px;
@@ -73,7 +73,7 @@ const FloatingContact = () => {
           .fc-btn { padding: 0; justify-content: center; width: 50px; height: 50px; min-width: 0; }
           .fc-label { display: none; }
         }
-      `}</style>
+      ` }} />
     </>
   );
 };

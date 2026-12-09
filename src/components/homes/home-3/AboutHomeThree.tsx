@@ -15,7 +15,7 @@ const AboutHomeThree = () => {
                   
                   <div className="section-title">
                     <h3 className="text-white wow fadeInUp mb-2">
-                      About Sahyadri World School
+                      About The Sahyadri School
                     </h3>
 
                     <h2
@@ -31,7 +31,7 @@ const AboutHomeThree = () => {
                     className="mt-3 mt-md-0 wow fadeInUp"
                     data-wow-delay=".5s"
                   >
-                    At Sahyadri World, we create inspiring and future ready learning
+                    At The Sahyadri School, we create inspiring and future ready learning
                     spaces where innovation meets purpose. Our dynamic and sustainable
                     environment nurtures curiosity, builds confidence, and cultivates
                     excellence empowering every learner to grow, achieve, and lead with vision.
@@ -79,8 +79,8 @@ const AboutHomeThree = () => {
                 <div className="about-image position-relative">
                   
                   <img
-                    src="assets/img/about/abtm.webp"
-                    alt="Sahyadri World School Building"
+                    src="assets/img/about/abtm.png"
+                    alt="The Sahyadri School Building"
                     className="wow img-custom-anim-left"
                     style={{
                       width: "100%",

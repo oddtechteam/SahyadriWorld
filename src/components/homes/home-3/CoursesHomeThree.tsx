@@ -13,7 +13,7 @@ const CoursesHomeThree = () => {
                     <h2 className="wow fadeInUp" data-wow-delay=".3s">
                         Academic Programs
                     </h2>
-                    <p className="courses-sub-text mt-3 wow fadeInUp" data-wow-delay=".5s">Get <b>2800+ </b> Best Quality Online Courses From <b>Sahyadriworldschool</b></p>
+                    <p className="courses-sub-text mt-3 wow fadeInUp" data-wow-delay=".5s">Get <b>2800+ </b> Best Quality Online Courses From <b>The Sahyadri School</b></p>
                 </div>
                 <ul className="nav mt-3 mt-md-0">
                     

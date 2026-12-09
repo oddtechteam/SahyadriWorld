@@ -383,8 +383,7 @@ const AdmissionApplicationSection = () => {
         </div>
       </div>
 
-      <style>
-        {`
+      <style dangerouslySetInnerHTML={{ __html: `
           .swal-custom-btn {
             background-color: #0077cc !important;
             color: #fff !important;
@@ -395,8 +394,7 @@ const AdmissionApplicationSection = () => {
             outline: none !important;
             cursor: pointer !important;
           }
-        `}
-      </style>
+        ` }} />
     </section>
   );
 };

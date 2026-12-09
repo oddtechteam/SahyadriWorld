@@ -19,7 +19,7 @@ const FooterThree = () => {
                             <div className="single-footer-widget">
                                 <div className="widget-head">
                                     <Link to="/">
-                                        <img src="assets/img/logo/black-logo-3.svg" alt="img" />
+                                        <img src="assets/img/logo/SHS.webp" alt="img" />
                                     </Link>
                                 </div>
                                 <div className="footer-content">
@@ -96,7 +96,7 @@ const FooterThree = () => {
             <div className="footer-bottom style-3">
                 <div className="container">
                     <div className="footer-bottom-wrapper">
-                        <p>Copyright © <Link to="/">Sahyadriworldschool</Link>, all rights reserved.</p>
+                        <p>Copyright © <Link to="/">The Sahyadri School</Link>, all rights reserved.</p>
                         <ul className="footer-menu wow fadeInUp" data-wow-delay=".5s">
                             <li>
                                 <Link to="/courses">

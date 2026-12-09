@@ -1,3 +1,4 @@
+import LazyVideo from "../../common/LazyVideo";
 import { videos } from "./videos";
 
 const VideoGallery = () => {
@@ -31,7 +32,7 @@ const VideoGallery = () => {
                 }}
               >
                 {/* #t=0.5 shows a frame as the thumbnail; preload="metadata" avoids downloading the whole file */}
-                <video
+                <LazyVideo
                   src={`${item.src}#t=0.5`}
                   controls
                   preload="metadata"

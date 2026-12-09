@@ -84,7 +84,7 @@ const TeacherCTA = () => {
             </h3>
             <p style={{ color: "#004080", marginBottom: "20px" }}>
               Fill out the form below to apply as a teaching instructor at
-              <strong> Sahyadri World School</strong>.
+              <strong> The Sahyadri School</strong>.
             </p>
 
             <form onSubmit={handleSubmit}>
